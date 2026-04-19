@@ -1,6 +1,10 @@
 // Server-side loaders for the tenant inbox: the conversations list and
 // individual message threads.
+//
+// `getUnreadCount` is called on every AppShell-wrapped page, so it's
+// wrapped in React's `cache()` to dedupe within a single request.
 
+import { cache } from "react"
 import { createClient } from "@/lib/supabase/server"
 import type { Enums } from "@/lib/database.types"
 
@@ -54,7 +58,7 @@ export async function getConversations(): Promise<ConversationRow[]> {
   }))
 }
 
-export async function getUnreadCount(): Promise<number> {
+export const getUnreadCount = cache(async (): Promise<number> => {
   const supabase = await createClient()
   const { count } = await supabase
     .from("messages")
@@ -62,7 +66,7 @@ export async function getUnreadCount(): Promise<number> {
     .eq("direction", "inbound")
     .is("read_at", null)
   return count ?? 0
-}
+})
 
 export async function getThread(tenantId: string): Promise<ThreadContext | null> {
   const supabase = await createClient()
