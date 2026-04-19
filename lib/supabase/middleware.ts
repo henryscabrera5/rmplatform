@@ -9,6 +9,7 @@ const PUBLIC_PATHS = [
   "/login",
   "/auth/callback",
   "/auth/error",
+  "/auth/reset-password",
 ]
 
 const SUPABASE_TIMEOUT_MS = 2500

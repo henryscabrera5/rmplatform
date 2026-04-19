@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
 import { Bell, Search, Sun, Moon, ChevronDown, User, Settings, LogOut } from "lucide-react"
 import {
   DropdownMenu,
@@ -130,13 +131,17 @@ export function Topbar({ owner: ownerProp }: { owner?: TopbarOwner | null }) {
             <DropdownMenuLabel>{t("topbar.menu.account")}</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <User className="mr-2 h-4 w-4" />
-                {t("topbar.menu.profile")}
+              <DropdownMenuItem asChild>
+                <Link href="/account" className="flex w-full items-center">
+                  <User className="mr-2 h-4 w-4" />
+                  {t("topbar.menu.profile")}
+                </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Settings className="mr-2 h-4 w-4" />
-                {t("topbar.menu.settings")}
+              <DropdownMenuItem asChild>
+                <Link href="/account" className="flex w-full items-center">
+                  <Settings className="mr-2 h-4 w-4" />
+                  {t("topbar.menu.settings")}
+                </Link>
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
