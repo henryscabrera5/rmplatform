@@ -7,10 +7,9 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Match all request paths except:
-    //   - _next internals
-    //   - static files
-    //   - favicon and public assets
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    // Only run on navigations / page requests. Everything else (API routes,
+    // static assets, webhooks, images, fonts, manifests) skips the session
+    // refresh so middleware can't time out on asset fetches.
+    "/((?!api|_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|robots.txt|sitemap.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js|woff|woff2|ttf|otf|eot|map)$).*)",
   ],
 }
