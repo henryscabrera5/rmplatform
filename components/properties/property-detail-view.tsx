@@ -21,7 +21,7 @@ import {
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { formatDate, formatMoney } from "@/lib/format"
-import { formatFileSize } from "@/lib/data/documents"
+import { formatFileSize } from "@/lib/documents-shared"
 import { useLocale, useT } from "@/lib/i18n/LocaleProvider"
 import type { TranslationKey } from "@/lib/i18n/dictionaries"
 import type { PropertyDetail } from "@/lib/data/property-detail"

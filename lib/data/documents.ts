@@ -1,20 +1,14 @@
 // Server-side loader for the documents list. Document rows link to an
 // arbitrary entity (property/unit/tenant/lease/...) via a (type, id) pair.
+//
+// Shared types and pure helpers live in `@/lib/documents-shared` so
+// client components can import them without pulling in the server
+// Supabase client.
 
 import { createClient } from "@/lib/supabase/server"
-import type { Enums } from "@/lib/database.types"
+import type { DocumentListItem } from "@/lib/documents-shared"
 
-export type DocumentListItem = {
-  id: string
-  name: string
-  type: Enums<"document_type">
-  linked_entity_type: string
-  linked_entity_id: string
-  storage_path: string
-  size_bytes: number | null
-  mime_type: string | null
-  uploaded_at: string
-}
+export { formatFileSize, type DocumentListItem } from "@/lib/documents-shared"
 
 export async function getDocuments(): Promise<DocumentListItem[]> {
   const supabase = await createClient()
@@ -37,13 +31,4 @@ export async function getDocuments(): Promise<DocumentListItem[]> {
     mime_type: d.mime_type,
     uploaded_at: d.uploaded_at,
   }))
-}
-
-export function formatFileSize(bytes: number | null): string {
-  if (!bytes) return "—"
-  const kb = bytes / 1024
-  if (kb < 1024) return `${kb.toFixed(1)} KB`
-  const mb = kb / 1024
-  if (mb < 1024) return `${mb.toFixed(1)} MB`
-  return `${(mb / 1024).toFixed(1)} GB`
 }

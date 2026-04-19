@@ -13,7 +13,7 @@ import {
   Search,
 } from "lucide-react"
 import { formatDate } from "@/lib/format"
-import { formatFileSize, type DocumentListItem } from "@/lib/data/documents"
+import { formatFileSize, type DocumentListItem } from "@/lib/documents-shared"
 import { useLocale, useT } from "@/lib/i18n/LocaleProvider"
 import type { TranslationKey } from "@/lib/i18n/dictionaries"
 import type { Enums } from "@/lib/database.types"
